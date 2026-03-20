@@ -1,0 +1,160 @@
+/* Mengimpor font modern dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Menyimpan palet warna agar desain konsisten */
+:root {
+  --primary-color: #4F46E5; /* Ungu kebiruan modern */
+  --secondary-color: #10B981; /* Hijau zamrud */
+  --danger-color: #EF4444; /* Merah tegas */
+  --warning-color: #F59E0B; /* Kuning/Oranye */
+  --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  --text-main: #1F2937;
+  --text-light: #6B7280;
+  --card-bg: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Desain Kartu (Card) untuk setiap bagian */
+section {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border-top: 5px solid var(--primary-color);
+}
+
+/* Memberikan warna border atas yang berbeda untuk tiap section */
+section:nth-child(2) { border-top-color: var(--secondary-color); }
+section:nth-child(3) { border-top-color: var(--warning-color); }
+section:nth-child(4) { border-top-color: var(--secondary-color); }
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+}
+
+form > div {
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+input[type="text"], input[type="number"] {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+input[type="checkbox"] {
+  transform: scale(1.5);
+  margin-left: 10px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-right: 0.5rem;
+  margin-top: 1rem;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* --- Desain Spesifik untuk Daftar Buku --- */
+[data-testid="bookItem"] {
+  background: #F9FAFB;
+  border-left: 5px solid var(--primary-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  transition: transform 0.2s;
+  border-right: 1px solid #E5E7EB;
+  border-top: 1px solid #E5E7EB;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+[data-testid="bookItem"]:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+[data-testid="bookItemTitle"] {
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+[data-testid="bookItemAuthor"], [data-testid="bookItemYear"] {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Warna unik untuk masing-masing tombol aksi buku */
+[data-testid="bookItemIsCompleteButton"] { background-color: var(--secondary-color); }
+[data-testid="bookItemDeleteButton"] { background-color: var(--danger-color); }
+[data-testid="bookItemEditButton"] { background-color: var(--warning-color); color: white; }
+
+[data-testid="bookItemIsCompleteButton"]:hover { background-color: #059669; }
+[data-testid="bookItemDeleteButton"]:hover { background-color: #DC2626; }
+[data-testid="bookItemEditButton"]:hover { background-color: #D97706; }
